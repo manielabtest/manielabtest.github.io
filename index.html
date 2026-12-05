@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Il mio sito di test</title>
+  <title>My test website</title>
   <style>
     :root {
       --bg: #0b0a1a;
@@ -94,15 +94,31 @@
       text-align: center;
       padding: 0 6vw;
     }
-    .badge {
-      display: inline-block;
-      padding: 6px 16px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
+    /* Miniatura con la testa di androide */
+    .avatar {
+      width: 116px;
+      height: 116px;
+      margin-bottom: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 30px;
       background: var(--card);
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 24px;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 40px rgba(124, 92, 255, 0.35), inset 0 0 30px rgba(0, 212, 255, 0.08);
+      animation: hover 6s ease-in-out infinite;
+    }
+    .avatar svg { width: 84px; height: 84px; overflow: visible; }
+    .avatar .tip { animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .avatar .tip.t2 { animation-delay: -1.2s; }
+    .avatar .eye { animation: blink 5s infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes hover {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes blink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
     }
     .hero h1 {
       font-size: clamp(2.4rem, 6vw, 4.6rem);
@@ -235,6 +251,10 @@
       .card { padding: 32px 24px; }
       .card h2 { font-size: 1.7rem; }
     }
+    /* Chi preferisce meno movimento vede la miniatura ferma */
+    @media (prefers-reduced-motion: reduce) {
+      .avatar, .avatar .tip, .avatar .eye { animation: none; }
+    }
     @media (max-width: 380px) {
       nav { flex-direction: column; gap: 6px; padding: 12px 4vw; }
     }
@@ -252,73 +272,106 @@
   <nav>
     <div class="logo">Manie<span>Lab</span></div>
     <ul>
-      <li><a href="#chi-sono">Chi sono</a></li>
-      <li><a href="#contenuti">Contenuti</a></li>
-      <li><a href="#progetti">Progetti</a></li>
-      <li><a href="#contatti">Contatti</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#content">Content</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
 
   <header class="hero">
-    <div class="badge">🚀 Primo sito online</div>
-    <h1>Questo è il mio <span class="grad">sito web di test</span></h1>
-    <p>Un piccolo esperimento per imparare a creare e pubblicare un sito da zero.</p>
-    <a href="#chi-sono" class="btn">Scopri di più</a>
+    <div class="avatar" role="img" aria-label="Android head icon">
+      <svg viewBox="12 12 96 96" aria-hidden="true">
+        <defs>
+          <linearGradient id="head" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#7c5cff"/>
+            <stop offset="0.6" stop-color="#00d4ff"/>
+            <stop offset="1" stop-color="#ff4ecd"/>
+          </linearGradient>
+        </defs>
+        <!-- Antenne -->
+        <g stroke="#a9a3cc" stroke-width="3" stroke-linecap="round">
+          <line x1="40" y1="44" x2="28" y2="22"/>
+          <line x1="80" y1="44" x2="92" y2="22"/>
+        </g>
+        <circle class="tip" cx="28" cy="20" r="5" fill="#ff4ecd"/>
+        <circle class="tip t2" cx="92" cy="20" r="5" fill="#00d4ff"/>
+        <!-- Testa -->
+        <path d="M18 86 A42 42 0 0 1 102 86 Z" fill="url(#head)"/>
+        <rect x="18" y="92" width="84" height="8" rx="4" fill="#7c5cff" opacity="0.55"/>
+        <!-- Costellazione: gli occhi sono due dei suoi punti -->
+        <polyline points="30,80 45,66 60,54 75,66 90,80" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="1.5"/>
+        <circle cx="30" cy="80" r="2.2" fill="#fff" opacity="0.8"/>
+        <circle cx="60" cy="54" r="2.2" fill="#fff" opacity="0.8"/>
+        <circle cx="90" cy="80" r="2.2" fill="#fff" opacity="0.8"/>
+        <g class="eye">
+          <circle cx="45" cy="66" r="7" fill="#0b0a1a"/>
+          <circle cx="45" cy="66" r="3.5" fill="#00d4ff"/>
+        </g>
+        <g class="eye">
+          <circle cx="75" cy="66" r="7" fill="#0b0a1a"/>
+          <circle cx="75" cy="66" r="3.5" fill="#00d4ff"/>
+        </g>
+      </svg>
+    </div>
+    <h1>This is my <span class="grad">test website</span></h1>
+    <p>A small experiment to learn how to build and publish a website from scratch.</p>
+    <a href="#about" class="btn">Learn more</a>
   </header>
 
-  <section class="content" id="chi-sono">
+  <section class="content" id="about">
     <div class="card reveal">
-      <div class="label">01 — Chi sono</div>
-      <h2>Ciao!</h2>
-      <p>Sono io e sto facendo il mio test.</p>
+      <div class="label">01 — About</div>
+      <h2>Hi there!</h2>
+      <p>It's me, and I'm running my test.</p>
     </div>
   </section>
 
-  <section class="content" id="contenuti">
+  <section class="content" id="content">
     <div class="card reveal">
-      <div class="label">02 — Contenuti</div>
-      <h2>Contenuti</h2>
-      <p>Qui arriveranno presto nuovi contenuti.</p>
+      <div class="label">02 — Content</div>
+      <h2>Content</h2>
+      <p>New content is coming here soon.</p>
       <div class="wip"><span class="dot"></span> Work in progress</div>
     </div>
   </section>
 
-  <section class="content" id="progetti">
+  <section class="content" id="projects">
     <div class="card reveal">
-      <div class="label">03 — Progetti</div>
-      <h2>Progetti</h2>
-      <p>Alcune idee su cui sto lavorando.</p>
+      <div class="label">03 — Projects</div>
+      <h2>Projects</h2>
+      <p>A few ideas I'm working on.</p>
       <div class="projects">
         <div class="project">
           <h3>Dashboard Amazon</h3>
-          <p>Vendite e metriche principali a colpo d'occhio.</p>
-          <span class="soon">In arrivo</span>
+          <p>Sales and key metrics at a glance.</p>
+          <span class="soon">Coming soon</span>
         </div>
         <div class="project">
           <h3>Data Platform</h3>
-          <p>Tutti i dati raccolti e organizzati in un unico posto.</p>
-          <span class="soon">In arrivo</span>
+          <p>All my data collected and organized in one place.</p>
+          <span class="soon">Coming soon</span>
         </div>
         <div class="project">
-          <h3>Automazioni</h3>
-          <p>Piccoli flussi che fanno il lavoro ripetitivo al posto mio.</p>
-          <span class="soon">In arrivo</span>
+          <h3>Automations</h3>
+          <p>Small workflows that do the repetitive work for me.</p>
+          <span class="soon">Coming soon</span>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="content" id="contatti">
+  <section class="content" id="contact">
     <div class="card reveal">
-      <div class="label">04 — Contatti</div>
-      <h2>Contatti</h2>
-      <p>Vuoi scrivermi? Il pulsante qui sotto è solo dimostrativo.</p>
-      <a href="mailto:esempio@esempio.com" class="btn">Scrivimi</a>
+      <div class="label">04 — Contact</div>
+      <h2>Contact</h2>
+      <p>Want to get in touch? The button below is just a demo.</p>
+      <a href="mailto:esempio@esempio.com" class="btn">Email me</a>
     </div>
   </section>
 
   <footer>
-    © 2026 ManieLab · Sito di test creato con Claude
+    © 2026 ManieLab · Test website built with Claude
   </footer>
 
   <script>
