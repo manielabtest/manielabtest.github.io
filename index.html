@@ -46,6 +46,14 @@
     .blob.b2 { width: 440px; height: 440px; background: var(--accent2); bottom: -140px; right: -80px; animation-delay: -6s; }
     .blob.b3 { width: 360px; height: 360px; background: var(--accent3); top: 40%; left: 55%; animation-delay: -12s; opacity: 0.35; }
 
+    /* Costellazione: puntini luminosi collegati da linee sottili */
+    #stars {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
     @keyframes float {
       0%   { transform: translate(0, 0) scale(1); }
       50%  { transform: translate(80px, 60px) scale(1.1); }
@@ -238,6 +246,7 @@
     <div class="blob b1"></div>
     <div class="blob b2"></div>
     <div class="blob b3"></div>
+    <canvas id="stars"></canvas>
   </div>
 
   <nav>
@@ -320,6 +329,85 @@
       });
     }, { threshold: 0.15 });
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Sfondo "Costellazione": puntini che si muovono, si collegano quando
+    // sono vicini e vengono attirati dal cursore del mouse
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+    const colors = ['#7c5cff', '#00d4ff', '#ff4ecd'];
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mouse = { x: -9999, y: -9999 };
+    let points = [];
+
+    function setup() {
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = innerWidth * ratio;
+      canvas.height = innerHeight * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      // Meno puntini sugli schermi piccoli
+      const count = Math.min(110, Math.floor(innerWidth * innerHeight / 14000));
+      points = Array.from({ length: count }, () => ({
+        x: Math.random() * innerWidth,
+        y: Math.random() * innerHeight,
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: (Math.random() - 0.5) * 0.5,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+    }
+
+    function move() {
+      for (const p of points) {
+        const dx = mouse.x - p.x, dy = mouse.y - p.y, dist = Math.hypot(dx, dy);
+        if (dist < 180) { p.vx += dx / dist * 0.02; p.vy += dy / dist * 0.02; }
+        p.vx *= 0.99; p.vy *= 0.99;
+        if (Math.hypot(p.vx, p.vy) < 0.15) { p.vx *= 1.05; p.vy *= 1.05; }
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > innerWidth) p.vx *= -1;
+        if (p.y < 0 || p.y > innerHeight) p.vy *= -1;
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      ctx.lineWidth = 1;
+      for (let i = 0; i < points.length; i++) {
+        for (let j = i + 1; j < points.length; j++) {
+          const a = points[i], b = points[j], dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < 130) {
+            ctx.strokeStyle = `rgba(169, 163, 204, ${(1 - dist / 130) * 0.35})`;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+      }
+      for (const p of points) {
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 8;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+    }
+
+    function loop() {
+      move();
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    document.addEventListener('mouseleave', () => { mouse.x = mouse.y = -9999; });
+    // Ricalcola solo se cambia la larghezza (su telefono l'altezza cambia scorrendo)
+    let lastWidth = innerWidth;
+    addEventListener('resize', () => {
+      if (innerWidth === lastWidth && !still) return;
+      lastWidth = innerWidth;
+      setup();
+      if (still) draw();
+    });
+
+    setup();
+    // Chi preferisce meno movimento vede la costellazione ferma
+    if (still) draw(); else loop();
   </script>
 </body>
 </html>
