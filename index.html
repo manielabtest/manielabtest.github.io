@@ -175,6 +175,36 @@
       50% { opacity: 0.3; transform: scale(0.7); }
     }
 
+    /* Mini card della sezione Progetti */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .project {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 22px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .project:hover { transform: translateY(-3px); border-color: rgba(0, 212, 255, 0.4); }
+    .project h3 { font-size: 1.1rem; }
+    .card .project p { font-size: 0.95rem; flex-grow: 1; }
+    .soon {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 78, 205, 0.12);
+      color: var(--accent3);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
     /* Animazione di comparsa allo scroll */
     .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
     .reveal.visible { opacity: 1; transform: none; }
@@ -189,9 +219,16 @@
 
     /* Schermi piccoli (telefono) */
     @media (max-width: 640px) {
-      nav ul { gap: 16px; font-size: 0.9rem; }
+      nav { padding: 16px 4vw; gap: 12px; }
+      .logo { font-size: 1.05rem; }
+      nav ul { gap: 10px; font-size: 0.8rem; }
+      nav a { white-space: nowrap; }
+      .projects { grid-template-columns: 1fr; }
       .card { padding: 32px 24px; }
       .card h2 { font-size: 1.7rem; }
+    }
+    @media (max-width: 380px) {
+      nav { flex-direction: column; gap: 6px; padding: 12px 4vw; }
     }
   </style>
 </head>
@@ -208,6 +245,7 @@
     <ul>
       <li><a href="#chi-sono">Chi sono</a></li>
       <li><a href="#contenuti">Contenuti</a></li>
+      <li><a href="#progetti">Progetti</a></li>
       <li><a href="#contatti">Contatti</a></li>
     </ul>
   </nav>
@@ -236,9 +274,34 @@
     </div>
   </section>
 
+  <section class="content" id="progetti">
+    <div class="card reveal">
+      <div class="label">03 — Progetti</div>
+      <h2>Progetti</h2>
+      <p>Alcune idee su cui sto lavorando.</p>
+      <div class="projects">
+        <div class="project">
+          <h3>Dashboard Amazon</h3>
+          <p>Vendite e metriche principali a colpo d'occhio.</p>
+          <span class="soon">In arrivo</span>
+        </div>
+        <div class="project">
+          <h3>Data Platform</h3>
+          <p>Tutti i dati raccolti e organizzati in un unico posto.</p>
+          <span class="soon">In arrivo</span>
+        </div>
+        <div class="project">
+          <h3>Automazioni</h3>
+          <p>Piccoli flussi che fanno il lavoro ripetitivo al posto mio.</p>
+          <span class="soon">In arrivo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="content" id="contatti">
     <div class="card reveal">
-      <div class="label">03 — Contatti</div>
+      <div class="label">04 — Contatti</div>
       <h2>Contatti</h2>
       <p>Vuoi scrivermi? Il pulsante qui sotto è solo dimostrativo.</p>
       <a href="mailto:esempio@esempio.com" class="btn">Scrivimi</a>
